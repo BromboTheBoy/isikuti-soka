@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isikuti Soka — Train the Beat. Earn the Position.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ========= TOKENS ========= */
+:root{
+  --bark:        #1B1308;
+  --bark-2:      #241A0F;
+  --calico:      #F2E8D5;
+  --calico-dim:  #D9CBAE;
+  --terracotta:  #C84B1F;
+  --terracotta-2:#A53C18;
+  --ochre:       #E8A33D;
+  --grass:       #3F6B4F;
+  --wood:        #8C6E4A;
+  --wood-line:   rgba(140,110,74,0.35);
+
+  --display: 'Archivo Black', 'Arial Black', sans-serif;
+  --body: 'Work Sans', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+
+  --container: 1180px;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin:0;
+  background: var(--bark);
+  color: var(--calico);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4{ margin:0; font-family: var(--display); text-transform: uppercase; }
+p{ margin:0; }
+ul,ol{ margin:0; padding-left: 1.1em; }
+a{ color: inherit; text-decoration: none; }
+button{ font-family: inherit; cursor:pointer; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior:auto !important; }
+}
+
+/* subtle grain overlay for texture, like drum skin / soil */
+.grain{
+  position: fixed; inset:0; pointer-events:none; z-index: 1; opacity: 0.05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.eyebrow{
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 14px;
+  display:block;
+}
+
+/* ========= NAV ========= */
+.nav{
+  position: sticky; top:0; z-index: 50;
+  background: rgba(27,19,8,0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--wood-line);
+}
+.nav-inner{
+  max-width: var(--container); margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 16px 28px;
+}
+.brand{ display:flex; align-items:center; gap:10px; }
+.brand-mark{
+  font-family: var(--display);
+  background: var(--terracotta);
+  color: var(--calico);
+  width: 36px; height:36px;
+  display:flex; align-items:center; justify-content:center;
+  font-size: 0.85rem;
+  border-radius: 3px;
+}
+.brand-text{ font-family: var(--display); font-size: 1rem; letter-spacing: 0.04em; }
+.nav-links{ display:flex; gap: 30px; }
+.nav-links a{
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--calico-dim);
+  transition: color 0.2s;
+}
+.nav-links a:hover{ color: var(--ochre); }
+.nav-cta{
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  border: 1px solid var(--wood);
+  padding: 9px 16px;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+.nav-cta:hover{ border-color: var(--terracotta); background: var(--terracotta); color: var(--calico); }
+@media (max-width: 760px){
+  .nav-links{ display:none; }
+}
+
+/* ========= HERO ========= */
+.hero{
+  position: relative;
+  padding: 100px 28px 70px;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(200,75,31,0.22), transparent 60%),
+    var(--bark);
+  border-bottom: 1px solid var(--wood-line);
+}
+.hero-inner{ max-width: var(--container); margin: 0 auto; }
+.hero-title{
+  font-size: clamp(2.6rem, 8vw, 5.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+}
+.hero-title .line{ display:block; }
+.hero-title .accent{ color: var(--terracotta); }
+.hero-title .accent2{ color: var(--ochre); }
+.hero-sub{
+  margin-top: 26px;
+  max-width: 560px;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--calico-dim);
+}
+
+/* ---- Signature: Rhythm bar ---- */
+.rhythm-bar{
+  margin-top: 48px;
+  display:grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  max-width: 760px;
+}
+.beat{
+  position: relative;
+  background: var(--bark-2);
+  border: 1px solid var(--wood-line);
+  border-radius: 6px;
+  padding: 16px 8px 14px;
+  display:flex; flex-direction:column; align-items:center; gap: 10px;
+  color: var(--calico);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  overflow: hidden;
+}
+.beat::before{
+  content:"";
+  position:absolute; left:0; right:0; top:0; height: 3px;
+  background: var(--wood);
+  transition: background 0.2s;
+}
+.beat[data-pos="gk"]::before{ background: var(--grass); }
+.beat[data-pos="fb"]::before{ background: var(--ochre); }
+.beat[data-pos="cb"]::before{ background: var(--terracotta); }
+.beat[data-pos="mf"]::before{ background: var(--ochre); }
+.beat[data-pos="att"]::before{ background: var(--terracotta-2); }
+.beat:hover{ transform: translateY(-3px); border-color: var(--wood); background: #2b2013; }
+.beat-day{ font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--calico-dim); }
+.beat-pos{ font-family: var(--mono); font-size: 0.68rem; text-align:center; color: var(--calico); }
+.beat-pulse{
+  width: 100%;
+  height: 26px;
+  display:flex; align-items:flex-end; justify-content:center; gap:3px;
+}
+.beat-pulse::before, .beat-pulse::after, .beat-pulse{ }
+.beat-pulse{ position: relative; }
+.beat-pulse span{ }
+/* drum-beat bars made with pseudo via background gradients for simplicity */
+.beat-pulse{
+  background-image:
+    linear-gradient(var(--wood), var(--wood)),
+    linear-gradient(var(--wood), var(--wood)),
+    linear-gradient(var(--wood), var(--wood));
+  background-repeat: no-repeat;
+  background-size: 3px 60%, 3px 100%, 3px 40%;
+  background-position: left bottom, center bottom, right bottom;
+  opacity: 0.6;
+}
+.beat:hover .beat-pulse{
+  animation: pulse 0.9s ease-in-out infinite;
+  opacity: 1;
+}
+@keyframes pulse{
+  0%, 100% { background-size: 3px 60%, 3px 100%, 3px 40%; }
+  50% { background-size: 3px 100%, 3px 50%, 3px 90%; }
+}
+.rhythm-hint{
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--wood);
+}
+
+/* ========= SECTION HEAD ========= */
+.section-head{ max-width: 640px; margin: 0 auto 56px; text-align:center; padding: 0 24px; }
+.section-head h2{ font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.08; margin-top: 6px; }
+.section-sub{ margin-top: 18px; color: var(--calico-dim); font-size: 1.02rem; line-height: 1.6; }
+.section-head.light .section-sub{ color: rgba(242,232,213,0.75); }
+
+/* ========= WEEK / POSITION CARDS ========= */
+.week{ padding: 90px 28px; max-width: var(--container); margin: 0 auto; }
+.week-grid{
+  display:grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+@media (max-width: 1020px){ .week-grid{ grid-template-columns: repeat(2, 1fr);} }
+@media (max-width: 620px){ .week-grid{ grid-template-columns: 1fr; } }
+
+.pos-card{
+  background: var(--bark-2);
+  border: 1px solid var(--wood-line);
+  border-radius: 8px;
+  padding: 22px 18px 24px;
+  display:flex; flex-direction:column;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.pos-card:hover{ border-color: var(--wood); transform: translateY(-4px); }
+.pos-card-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom: 14px; }
+.pos-day{ font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; color: var(--ochre); }
+.pos-num{ font-family: var(--mono); font-size: 0.78rem; color: var(--wood); border:1px solid var(--wood-line); padding: 2px 7px; border-radius: 3px; }
+.pos-card h3{ font-size: 1.3rem; margin-bottom: 6px; }
+.pos-tag{ font-family: var(--mono); font-size: 0.78rem; color: var(--terracotta); margin-bottom: 14px; }
+.pos-desc{ font-size: 0.92rem; line-height: 1.55; color: var(--calico-dim); flex-grow:1; }
+.pos-meta{ margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--wood-line); display:flex; flex-direction:column; gap: 10px; }
+.pos-meta-row{ display:flex; flex-direction:column; gap: 3px; }
+.pos-meta-row span{ font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--wood); }
+.pos-meta-row strong{ font-size: 0.84rem; font-weight: 600; color: var(--calico); line-height: 1.35; }
+.pos-expand{
+  margin-top: 20px;
+  background: none; border: none; color: var(--ochre);
+  font-family: var(--mono); font-size: 0.78rem; text-align:left; padding:0;
+}
+.pos-expand:hover{ color: var(--calico); }
+
+/* ========= DETAILS ========= */
+.details{ max-width: var(--container); margin: 0 auto; padding: 0 28px; }
+.detail{
+  display:none;
+  border: 1px solid var(--wood);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(200,75,31,0.06), transparent 30%), var(--bark-2);
+  padding: 34px 30px 38px;
+  margin-bottom: 90px;
+  scroll-margin-top: 100px;
+}
+.detail.open{ display:block; animation: fadeSlide 0.4s ease; }
+@keyframes fadeSlide{ from{ opacity:0; transform: translateY(10px);} to{opacity:1; transform: translateY(0);} }
+.detail-head{ display:flex; align-items:baseline; gap: 18px; margin-bottom: 28px; flex-wrap: wrap; }
+.detail-day{ font-family: var(--mono); font-size: 0.78rem; color: var(--terracotta); letter-spacing: 0.06em; }
+.detail-head h2{ font-size: clamp(1.6rem, 4vw, 2.2rem); flex-grow: 1; }
+.detail-close{
+  background:none; border:1px solid var(--wood-line); color: var(--calico-dim);
+  font-family: var(--mono); font-size: 0.74rem; padding: 7px 13px; border-radius:3px;
+}
+.detail-close:hover{ border-color: var(--terracotta); color: var(--calico); }
+.detail-body{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+@media (max-width: 880px){ .detail-body{ grid-template-columns: 1fr; } }
+.detail-col h4{
+  font-family: var(--mono); text-transform: uppercase; font-size: 0.74rem;
+  letter-spacing: 0.06em; color: var(--ochre); margin-bottom: 14px; font-weight: 500;
+}
+.detail-col ul, .detail-col ol{ display:flex; flex-direction:column; gap: 11px; }
+.detail-col li{ font-size: 0.9rem; line-height: 1.55; color: var(--calico-dim); }
+.detail-col ul li{ list-style: none; padding-left: 1.2em; position: relative; font-style: italic; }
+.detail-col ul li::before{ content: "“"; position:absolute; left:0; top:-2px; font-size: 1.3em; color: var(--terracotta); font-style: normal; }
+.detail-col ol{ padding-left: 1.3em; }
+.detail-col ol li{ font-style: normal; }
+.detail-col p{ font-size: 0.92rem; line-height: 1.65; color: var(--calico-dim); }
+
+/* ========= TRACKER ========= */
+.tracker{
+  padding: 90px 28px;
+  background: var(--calico);
+  color: var(--bark);
+}
+.tracker .eyebrow{ color: var(--terracotta-2); }
+.tracker .section-head h2{ color: var(--bark); }
+.tracker-card{
+  max-width: 760px; margin: 0 auto;
+  background: #fff;
+  border: 1px solid rgba(27,19,8,0.1);
+  border-radius: 10px;
+  padding: 30px 32px 34px;
+  box-shadow: 0 14px 40px rgba(27,19,8,0.08);
+}
+.tracker-card-head{ display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap: 16px; border-bottom: 1px solid rgba(27,19,8,0.1); padding-bottom: 20px; margin-bottom: 24px; }
+.tracker-name{ display:block; font-family: var(--display); font-size: 1.2rem; text-transform: uppercase; }
+.tracker-pos{ display:block; font-family: var(--mono); font-size: 0.78rem; color: var(--wood); margin-top: 4px; }
+.tracker-stage{ text-align:right; }
+.stage-label{ display:block; font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase; color: var(--wood); letter-spacing:0.06em; }
+.stage-value{ display:block; font-family: var(--mono); font-size: 0.92rem; color: var(--grass); font-weight:700; }
+.tbar-row{ display:grid; grid-template-columns: 190px 1fr 46px; align-items:center; gap: 14px; margin-bottom: 16px; }
+@media (max-width: 560px){ .tbar-row{ grid-template-columns: 1fr; gap:6px; } .tbar-pct{ text-align:left; } }
+.tbar-label{ font-size: 0.86rem; font-weight: 500; }
+.tbar-track{ height: 9px; background: rgba(27,19,8,0.08); border-radius: 5px; overflow:hidden; }
+.tbar-fill{ height: 100%; background: linear-gradient(90deg, var(--terracotta), var(--ochre)); border-radius: 5px; width:0; transition: width 1.1s cubic-bezier(.22,.9,.3,1); }
+.tbar-pct{ font-family: var(--mono); font-size: 0.82rem; text-align:right; color: var(--wood); }
+.tracker-note{
+  margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(27,19,8,0.1);
+  font-size: 0.88rem; line-height: 1.6; font-style: italic; color: var(--bark);
+}
+
+/* ========= JOIN ========= */
+.join{
+  padding: 100px 28px 80px;
+  background: var(--bark);
+  text-align: center;
+}
+.join-inner{ max-width: 620px; margin: 0 auto; }
+.join h2{ font-size: clamp(1.9rem, 5vw, 2.8rem); line-height:1.06; margin-top:4px; }
+.join .section-sub{ margin-left:auto; margin-right:auto; }
+.join-grid{
+  margin: 40px auto 0;
+  display:flex; flex-direction:column;
+  border-top: 1px solid var(--wood-line);
+}
+.join-row{
+  display:flex; justify-content:space-between; padding: 14px 6px;
+  border-bottom: 1px solid var(--wood-line);
+  font-family: var(--mono); font-size: 0.92rem;
+}
+.join-day{ color: var(--ochre); }
+.join-cta{
+  display:inline-block; margin-top: 38px;
+  background: var(--terracotta); color: var(--calico);
+  font-family: var(--mono); font-size: 0.88rem; letter-spacing: 0.03em;
+  padding: 15px 30px; border-radius: 4px;
+  transition: background 0.2s, transform 0.2s;
+}
+.join-cta:hover{ background: var(--terracotta-2); transform: translateY(-2px); }
+.join-note{ margin-top: 22px; font-size: 0.78rem; color: var(--wood); }
+
+/* ========= FOOTER ========= */
+.footer{
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap: 8px;
+  padding: 26px 28px; max-width: var(--container); margin: 0 auto;
+  font-family: var(--mono); font-size: 0.74rem; color: var(--wood);
+  border-top: 1px solid var(--wood-line);
+}
+
+/* focus visibility */
+a:focus-visible, button:focus-visible{
+  outline: 2px solid var(--ochre); outline-offset: 2px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">IS</span>
+      <span class="brand-text">ISIKUTI&nbsp;SOKA</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#week">The Week</a>
+      <a href="#positions">Positions</a>
+      <a href="#tracker">Tracker</a>
+      <a href="#join">Join</a>
+    </nav>
+    <a href="#join" class="nav-cta">Join a session</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">A Ball Haus Club</p>
+    <h1 class="hero-title">
+      <span class="line">TRAIN THE</span>
+      <span class="line accent">BEAT.</span>
+      <span class="line">EARN THE</span>
+      <span class="line accent2">POSITION.</span>
+    </h1>
+    <p class="hero-sub">Isikuti is the drum pattern that moves a whole village at once — fast, layered, everyone keeping their own part in time. We train the same way. Five positions, five days, one rhythm. This is how we go pro, together.</p>
+
+    <!-- Signature rhythm bar -->
+    <div class="rhythm-bar" id="rhythm-bar" aria-label="Weekly training rhythm">
+      <button class="beat" data-pos="gk" data-day="TUE">
+        <span class="beat-day">TUE</span>
+        <span class="beat-pulse"></span>
+        <span class="beat-pos">Goalkeepers</span>
+      </button>
+      <button class="beat" data-pos="fb" data-day="WED">
+        <span class="beat-day">WED</span>
+        <span class="beat-pulse"></span>
+        <span class="beat-pos">Fullbacks</span>
+      </button>
+      <button class="beat" data-pos="cb" data-day="FRI">
+        <span class="beat-day">FRI</span>
+        <span class="beat-pulse"></span>
+        <span class="beat-pos">Centerbacks</span>
+      </button>
+      <button class="beat" data-pos="mf" data-day="SAT">
+        <span class="beat-day">SAT</span>
+        <span class="beat-pulse"></span>
+        <span class="beat-pos">Midfielders</span>
+      </button>
+      <button class="beat" data-pos="att" data-day="SUN">
+        <span class="beat-day">SUN</span>
+        <span class="beat-pulse"></span>
+        <span class="beat-pos">Attackers</span>
+      </button>
+    </div>
+    <p class="rhythm-hint">↑ tap a beat — that's your training day</p>
+  </div>
+</section>
+
+<!-- ============ THE WEEK ============ -->
+<section class="week" id="week">
+  <div class="section-head">
+    <p class="eyebrow">01 — The Week</p>
+    <h2>One position. One day.<br>Full attention.</h2>
+    <p class="section-sub">No group trains alone in a crowd of mixed drills. Every session is built for what that position actually needs — so the goalkeeper isn't doing wing-back sprints, and the striker isn't working a keeper's footwork.</p>
+  </div>
+
+  <div class="week-grid" id="positions">
+
+    <article class="pos-card" data-pos="gk">
+      <div class="pos-card-top">
+        <span class="pos-day">TUESDAY</span>
+        <span class="pos-num">GK</span>
+      </div>
+      <h3>Goalkeepers</h3>
+      <p class="pos-tag">The last word. The first pass.</p>
+      <p class="pos-desc">Shot-stopping is the headline, but the modern keeper reads the game a full phase ahead — sweeping behind a high line, starting attacks with distribution, and commanding a box full of bigger bodies with nothing but a voice.</p>
+      <div class="pos-meta">
+        <div class="pos-meta-row"><span>Coaches emphasize</span><strong>Footwork before reflexes</strong></div>
+        <div class="pos-meta-row"><span>Core skills</span><strong>Handling, angles, distribution, command</strong></div>
+        <div class="pos-meta-row"><span>Hardest habit to build</span><strong>Resetting after a mistake in seconds, not minutes</strong></div>
+      </div>
+      <button class="pos-expand" data-target="detail-gk">See the full breakdown →</button>
+    </article>
+
+    <article class="pos-card" data-pos="fb">
+      <div class="pos-card-top">
+        <span class="pos-day">WEDNESDAY</span>
+        <span class="pos-num">FB</span>
+      </div>
+      <h3>Fullbacks</h3>
+      <p class="pos-tag">Defend the width. Attack the width.</p>
+      <p class="pos-desc">No position has changed more in the last decade. Today's fullback covers more distance than anyone on the pitch — tracking wingers one minute, overlapping into the final third the next.</p>
+      <div class="pos-meta">
+        <div class="pos-meta-row"><span>Coaches emphasize</span><strong>Recovery speed over raw pace</strong></div>
+        <div class="pos-meta-row"><span>Core skills</span><strong>1v1 defending, crossing, stamina, timing the overlap</strong></div>
+        <div class="pos-meta-row"><span>Hardest habit to build</span><strong>Knowing when NOT to join the attack</strong></div>
+      </div>
+      <button class="pos-expand" data-target="detail-fb">See the full breakdown →</button>
+    </article>
+
+    <article class="pos-card" data-pos="cb">
+      <div class="pos-card-top">
+        <span class="pos-day">FRIDAY</span>
+        <span class="pos-num">CB</span>
+      </div>
+      <h3>Centerbacks</h3>
+      <p class="pos-tag">Read first. React last.</p>
+      <p class="pos-desc">The position rewards patience over panic. A great centerback wins the ball before the duel even looks close, because the real work happened three seconds earlier — body shape, scanning, positioning.</p>
+      <div class="pos-meta">
+        <div class="pos-meta-row"><span>Coaches emphasize</span><strong>Body orientation, not just tackling</strong></div>
+        <div class="pos-meta-row"><span>Core skills</span><strong>Aerial duels, jockeying, line organization, first touch under pressure</strong></div>
+        <div class="pos-meta-row"><span>Hardest habit to build</span><strong>Staying calm when the crowd wants a hero challenge</strong></div>
+      </div>
+      <button class="pos-expand" data-target="detail-cb">See the full breakdown →</button>
+    </article>
+
+    <article class="pos-card" data-pos="mf">
+      <div class="pos-card-top">
+        <span class="pos-day">SATURDAY</span>
+        <span class="pos-num">MF</span>
+      </div>
+      <h3>Midfielders</h3>
+      <p class="pos-tag">Every game runs through here.</p>
+      <p class="pos-desc">Box-to-box, deep-lying, or the No.10 — every midfield role shares one demand: receive the ball with your back to pressure and still make the right decision. This is the engine room and the drawing board at once.</p>
+      <div class="pos-meta">
+        <div class="pos-meta-row"><span>Coaches emphasize</span><strong>Scanning before the ball arrives</strong></div>
+        <div class="pos-meta-row"><span>Core skills</span><strong>Press resistance, tempo control, switching play, box arrivals</strong></div>
+        <div class="pos-meta-row"><span>Hardest habit to build</span><strong>Slowing the game down when your legs want to rush</strong></div>
+      </div>
+      <button class="pos-expand" data-target="detail-mf">See the full breakdown →</button>
+    </article>
+
+    <article class="pos-card" data-pos="att">
+      <div class="pos-card-top">
+        <span class="pos-day">SUNDAY</span>
+        <span class="pos-num">ATT</span>
+      </div>
+      <h3>Attackers</h3>
+      <p class="pos-tag">Judged on the moment, not the work.</p>
+      <p class="pos-desc">Strikers and wingers live with a brutal scoreboard — chances and goals — but the ones who go pro are the ones who train the 89 minutes nobody claps for: the runs that don't get found, the pressing triggers, the hold-up play.</p>
+      <div class="pos-meta">
+        <div class="pos-meta-row"><span>Coaches emphasize</span><strong>Movement off the ball over flair on it</strong></div>
+        <div class="pos-meta-row"><span>Core skills</span><strong>Finishing under fatigue, first-time touches, pressing triggers, 1v1 dribbling</strong></div>
+        <div class="pos-meta-row"><span>Hardest habit to build</span><strong>Staying sharp through 20 quiet minutes for one chance</strong></div>
+      </div>
+      <button class="pos-expand" data-target="detail-att">See the full breakdown →</button>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ DETAIL PANELS ============ -->
+<section class="details" id="details">
+
+  <article class="detail" id="detail-gk">
+    <div class="detail-head">
+      <span class="detail-day">TUE · GK</span>
+      <h2>Goalkeepers</h2>
+      <button class="detail-close" data-close>close ✕</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-col">
+        <h4>What coaches say</h4>
+        <ul>
+          <li>"Your feet save more shots than your hands. Get them right and the hands follow."</li>
+          <li>"Talk constantly — a silent keeper is a defense playing blind."</li>
+          <li>"The save isn't the job. What you do with the ball in the next two seconds is."</li>
+        </ul>
+      </div>
+      <div class="detail-col">
+        <h4>Skills we build, in order</h4>
+        <ol>
+          <li>Set position &amp; footwork (shuffle, drop step, recovery)</li>
+          <li>Catching, parrying, and shot-stopping technique</li>
+          <li>1v1 and breakaway decision-making</li>
+          <li>Cross claiming and box command</li>
+          <li>Distribution — throws, rolls, and goal kicks under pressure</li>
+          <li>Sweeping behind a high defensive line</li>
+        </ol>
+      </div>
+      <div class="detail-col">
+        <h4>What to expect on the journey</h4>
+        <p>Months 1–3: footwork drills feel repetitive and unglamorous — trust them anyway. Months 4–8: confidence with crosses and 1v1s starts showing in real matches. After year one: distribution becomes a weapon, not just a restart. Setbacks are normal — a bad mistake in a match will happen and how fast you reset defines your ceiling more than your reflexes do.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="detail" id="detail-fb">
+    <div class="detail-head">
+      <span class="detail-day">WED · FB</span>
+      <h2>Fullbacks</h2>
+      <button class="detail-close" data-close>close ✕</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-col">
+        <h4>What coaches say</h4>
+        <ul>
+          <li>"Defend first. Earn the right to attack."</li>
+          <li>"Your engine is your edge — out-run them in the 80th minute, not the 8th."</li>
+          <li>"Check your shoulder before every pass back to you — always."</li>
+        </ul>
+      </div>
+      <div class="detail-col">
+        <h4>Skills we build, in order</h4>
+        <ol>
+          <li>1v1 defending — jockeying and delaying without diving in</li>
+          <li>Recovery runs and tracking back at full effort</li>
+          <li>Reading when to overlap vs. stay home</li>
+          <li>Crossing technique from deep and advanced positions</li>
+          <li>Combination play with the winger ahead of you</li>
+          <li>Game intelligence — reading the fullback opposite you</li>
+        </ol>
+      </div>
+      <div class="detail-col">
+        <h4>What to expect on the journey</h4>
+        <p>Early on, most young fullbacks either never attack or never defend — the balance takes real match minutes to learn, not drills alone. Stamina becomes your separator before technique does. By the time the overlap timing clicks, usually after a full season of reps, the position starts to feel less like running and more like reading.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="detail" id="detail-cb">
+    <div class="detail-head">
+      <span class="detail-day">FRI · CB</span>
+      <h2>Centerbacks</h2>
+      <button class="detail-close" data-close>close ✕</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-col">
+        <h4>What coaches say</h4>
+        <ul>
+          <li>"If you're sprinting to make the tackle, you're already late — get there early instead."</li>
+          <li>"Win the header before it's contested — that's body position, not jumping."</li>
+          <li>"You're the loudest voice on the pitch, even when you're not the captain."</li>
+        </ul>
+      </div>
+      <div class="detail-col">
+        <h4>Skills we build, in order</h4>
+        <ol>
+          <li>Body shape and jockeying — staying side-on, patient</li>
+          <li>Aerial technique — timing the jump, not just height</li>
+          <li>Organizing the back line — stepping up together</li>
+          <li>First touch and passing out from the back under press</li>
+          <li>Reading through-balls and stepping to intercept</li>
+          <li>Leadership — communicating before the danger, not during</li>
+        </ol>
+      </div>
+      <div class="detail-col">
+        <h4>What to expect on the journey</h4>
+        <p>The biggest early mistake is diving into challenges out of nerves — that calms down with repetition and trust in your positioning. Comfort on the ball under pressure usually lags behind defending instincts by a season or more; that's normal, keep working it deliberately rather than avoiding the ball.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="detail" id="detail-mf">
+    <div class="detail-head">
+      <span class="detail-day">SAT · MF</span>
+      <h2>Midfielders</h2>
+      <button class="detail-close" data-close>close ✕</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-col">
+        <h4>What coaches say</h4>
+        <ul>
+          <li>"Know where the pressure's coming from before the ball arrives — look twice, not once."</li>
+          <li>"You don't have to win the game in one pass. Move it, keep it moving."</li>
+          <li>"Set the tempo. The team plays at your pace, not the other way round."</li>
+        </ul>
+      </div>
+      <div class="detail-col">
+        <h4>Skills we build, in order</h4>
+        <ol>
+          <li>Scanning — checking shoulders before receiving</li>
+          <li>First touch under pressure, in tight spaces</li>
+          <li>Press resistance and quick combination play</li>
+          <li>Switching the point of attack</li>
+          <li>Late runs into the box (or screening in front of the defense)</li>
+          <li>Controlling tempo — knowing when to speed up, when to slow down</li>
+        </ol>
+      </div>
+      <div class="detail-col">
+        <h4>What to expect on the journey</h4>
+        <p>Most players arrive here wanting to do everything at once. The growth comes from doing less, better — one good scan, one simple pass, repeated relentlessly. Tactical understanding of the role usually develops faster than the physical side; expect to feel mentally ready before your legs are.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="detail" id="detail-att">
+    <div class="detail-head">
+      <span class="detail-day">SUN · ATT</span>
+      <h2>Attackers</h2>
+      <button class="detail-close" data-close>close ✕</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-col">
+        <h4>What coaches say</h4>
+        <ul>
+          <li>"Score the easy ones first — flair means nothing without the simple finish."</li>
+          <li>"Your first run might not get found. Make the second one anyway."</li>
+          <li>"Pressing starts the next attack — defending is part of your job too."</li>
+        </ul>
+      </div>
+      <div class="detail-col">
+        <h4>Skills we build, in order</h4>
+        <ol>
+          <li>Finishing technique — both feet, under fatigue</li>
+          <li>First-time touches and quick combination in the box</li>
+          <li>Movement off the ball — timing runs, losing markers</li>
+          <li>1v1 dribbling and beating a defender at pace</li>
+          <li>Hold-up play and bringing teammates into the game</li>
+          <li>Pressing triggers and defending from the front</li>
+        </ol>
+      </div>
+      <div class="detail-col">
+        <h4>What to expect on the journey</h4>
+        <p>Confidence swings hardest here because the position is judged on visible moments. A quiet game with five smart runs is often better development than a lucky goal from a standing start — learn to judge your own performance on the process, not just the scoreline.</p>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<!-- ============ TRACKER ============ -->
+<section class="tracker" id="tracker">
+  <div class="section-head light">
+    <p class="eyebrow">02 — The Tracker</p>
+    <h2>Development isn't a vibe.<br>Track it.</h2>
+    <p class="section-sub">Every player keeps a simple skills card — rated by their position coach after each block of training. No app, no login for this demo: just the kind of view each player gets.</p>
+  </div>
+
+  <div class="tracker-card">
+    <div class="tracker-card-head">
+      <div>
+        <span class="tracker-name">Brian Wafula</span>
+        <span class="tracker-pos">Centerback &middot; Friday squad &middot; 7 months in</span>
+      </div>
+      <div class="tracker-stage">
+        <span class="stage-label">Stage</span>
+        <span class="stage-value">Developing</span>
+      </div>
+    </div>
+    <div class="tracker-bars">
+      <div class="tbar-row">
+        <span class="tbar-label">Body shape &amp; jockeying</span>
+        <div class="tbar-track"><div class="tbar-fill" style="width:82%"></div></div>
+        <span class="tbar-pct">82%</span>
+      </div>
+      <div class="tbar-row">
+        <span class="tbar-label">Aerial duels</span>
+        <div class="tbar-track"><div class="tbar-fill" style="width:64%"></div></div>
+        <span class="tbar-pct">64%</span>
+      </div>
+      <div class="tbar-row">
+        <span class="tbar-label">Passing out from the back</span>
+        <div class="tbar-track"><div class="tbar-fill" style="width:41%"></div></div>
+        <span class="tbar-pct">41%</span>
+      </div>
+      <div class="tbar-row">
+        <span class="tbar-label">Reading through-balls</span>
+        <div class="tbar-track"><div class="tbar-fill" style="width:55%"></div></div>
+        <span class="tbar-pct">55%</span>
+      </div>
+      <div class="tbar-row">
+        <span class="tbar-label">Communication &amp; organizing</span>
+        <div class="tbar-track"><div class="tbar-fill" style="width:90%"></div></div>
+        <span class="tbar-pct">90%</span>
+      </div>
+    </div>
+    <p class="tracker-note">Coach's note — wk 28: "Your reads are ahead of your passing. Keep volunteering for the ball out from the back in training, even when it's risky. That's the only way it catches up."</p>
+  </div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section class="join" id="join">
+  <div class="join-inner">
+    <p class="eyebrow">03 — Join</p>
+    <h2>Pick your day.<br>Bring your boots.</h2>
+    <p class="section-sub">Isikuti Soka is open to players who want to take their position seriously — beginners welcome, egos not required. Sessions run weekly by position group, rain or shine.</p>
+
+    <div class="join-grid">
+      <div class="join-row"><span>Goalkeepers</span><span class="join-day">Tuesdays</span></div>
+      <div class="join-row"><span>Fullbacks</span><span class="join-day">Wednesdays</span></div>
+      <div class="join-row"><span>Centerbacks</span><span class="join-day">Fridays</span></div>
+      <div class="join-row"><span>Midfielders</span><span class="join-day">Saturdays</span></div>
+      <div class="join-row"><span>Attackers</span><span class="join-day">Sundays</span></div>
+    </div>
+
+    <a href="#top" class="join-cta">Get the training schedule</a>
+    <p class="join-note">This is a demo site for Isikuti Soka — built to show the look, feel, and structure of the club before launch.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>Isikuti Soka — A Ball Haus Club</span>
+  <span>Five positions. Five days. One rhythm.</span>
+</footer>
+
+<script>
+// ===== Position detail expand/collapse =====
+function closeAllDetails(){
+  document.querySelectorAll('.detail.open').forEach(d => d.classList.remove('open'));
+}
+
+function openDetail(id){
+  closeAllDetails();
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.add('open');
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.querySelectorAll('.pos-expand').forEach(btn => {
+  btn.addEventListener('click', () => {
+    openDetail(btn.dataset.target);
+  });
+});
+
+document.querySelectorAll('[data-close]').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    const detail = e.target.closest('.detail');
+    if(detail) detail.classList.remove('open');
+  });
+});
+
+// ===== Rhythm bar: clicking a beat scrolls to + opens that position =====
+const posMap = { gk: 'detail-gk', fb: 'detail-fb', cb: 'detail-cb', mf: 'detail-mf', att: 'detail-att' };
+
+document.querySelectorAll('.beat').forEach(beat => {
+  beat.addEventListener('click', () => {
+    const pos = beat.dataset.pos;
+    openDetail(posMap[pos]);
+  });
+});
+
+// ===== Tracker bars animate in on scroll =====
+const tracker = document.querySelector('.tracker-card');
+if(tracker){
+  // store target widths, reset to 0 so we can animate them in
+  document.querySelectorAll('.tbar-fill').forEach(fill => {
+    fill.dataset.target = fill.style.width;
+    fill.style.width = '0%';
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        document.querySelectorAll('.tbar-fill').forEach(fill => {
+          fill.style.width = fill.dataset.target;
+        });
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  observer.observe(tracker);
+}
+
+</script>
+</body>
+</html>
